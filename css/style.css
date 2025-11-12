@@ -1,0 +1,267 @@
+/* ===== ROOT & MODERN CSS ===== */
+:root {
+  --black: #0a0a0a;
+  --dark: #111;
+  --neon-green: #00ff88;
+  --neon-cyan: #00f2ff;
+  --gray: #1a1a1a;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--black);
+  color: #eee;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#three-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: rgba(10, 10, 10, 0.8) !important;
+  backdrop-filter: blur(12px);
+  transition: all 0.4s ease;
+  padding: 1rem 0;
+}
+
+.navbar.scrolled {
+  padding: 0.5rem 0;
+  box-shadow: 0 10px 30px rgba(0, 255, 136, 0.1);
+}
+
+.nav-link {
+  color: #ccc !important;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--neon-green) !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background: var(--neon-green);
+  transition: 0.3s;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 120px;
+}
+
+.text-gradient {
+  background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-neon {
+  color: var(--neon-green);
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.typed-text {
+  color: var(--neon-cyan);
+  font-weight: 600;
+  overflow: hidden;
+  border-right: 3px solid var(--neon-cyan);
+  white-space: nowrap;
+  animation: typing 3s steps(30) infinite, blink 0.7s infinite;
+}
+
+@keyframes typing {
+  0%, 100% { width: 0; }
+  50% { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.btn-neon {
+  background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+  color: black;
+  font-weight: bold;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.btn-neon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+}
+
+.btn-outline-neon {
+  border: 2px solid var(--neon-green);
+  color: var(--neon-green);
+  padding: 12px 30px;
+  border-radius: 50px;
+  transition: 0.4s;
+}
+
+.btn-outline-neon:hover {
+  background: var(--neon-green);
+  color: black;
+}
+
+/* Profile Image */
+.profile-container {
+  position: relative;
+  display: inline-block;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.profile-img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid transparent;
+  background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan)) padding-box,
+              linear-gradient(45deg, var(--neon-green), var(--neon-cyan)) border-box;
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+  transition: 0.5s;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 60px rgba(0, 255, 136, 0.6);
+}
+
+.glow-ring {
+  position: absolute;
+  top: -20px; left: -20px;
+  width: 360px; height: 360px;
+  border: 2px solid var(--neon-green);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse 4s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+
+/* Sections */
+.bg-dark-section {
+  background: var(--gray);
+  position: relative;
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #00ff88, #00f2ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cards */
+.about-card, .skill-card, .project-card, .contact-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  transition: 0.4s;
+  backdrop-filter: blur(10px);
+}
+
+.about-card:hover, .skill-card:hover, .project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 255, 136, 0.15);
+  border-color: var(--neon-green);
+}
+
+.skill-icon {
+  font-size: 3rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1rem;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+  border-radius: 4px;
+  transition: width 2s ease;
+}
+
+.skill-percent {
+  color: var(--neon-green);
+  font-weight: bold;
+}
+
+/* Social Buttons */
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: 0.4s;
+  text-decoration: none;
+}
+
+.social-btn.facebook { background: #1877f2; color: white; }
+.social-btn.whatsapp { background: #25d366; color: white; }
+.social-btn.instagram { background: #e4405f; color: white; }
+
+.social-btn:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .display-3 { font-size: 2.5rem; }
+  .profile-img { width: 250px; height: 250px; }
+}
